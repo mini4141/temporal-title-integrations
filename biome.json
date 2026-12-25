@@ -3,7 +3,17 @@
     "enabled": false
   },
   "files": {
-    "includes": ["**", "!**/node_modules", "!**/dist", "!**/.angular", "!**/.local", "!proof", "!ci-out"]
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/.angular",
+      "!**/.local",
+      "!proof",
+      "!ci-out",
+      "!**/*.yml",
+      "!**/*.yaml"
+    ]
   },
   "formatter": {
     "indentStyle": "space",

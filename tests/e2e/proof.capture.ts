@@ -18,7 +18,10 @@ test('dashboard', async ({ page }) => {
   await expect(page.locator('.state--gathering').first()).toBeVisible();
   await expect(page.locator('.provider--done').first()).toBeVisible();
   await page.screenshot({ path: shot(cloud ? '01-cloud-dashboard' : '01-dashboard') });
-  if (!cloud) await page.screenshot({ path: shot('04-tenant-a-theme') });
+  if (cloud) return;
+  await page.getByRole('link', { name: 'Admin' }).click();
+  await expect(page.getByRole('cell', { name: 'court' })).toBeVisible();
+  await page.screenshot({ path: shot('04-tenant-a-theme') });
 });
 
 test('drill order', async ({ page }) => {

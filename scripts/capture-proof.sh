@@ -27,7 +27,7 @@ auth_checks() {
   for who in reviewer cove; do
     token="${!who}"
     curl -fsS -H "Authorization: Bearer $token" "$1/api/me" | json '`${j.tenant.name}: role ${j.role}`'
-    curl -fsS -H "Authorization: Bearer $token" "$1/api/orders" | json '`  ${j.length} orders, numbers shared with the other tenant are never listed`'
+    curl -fsS -H "Authorization: Bearer $token" "$1/api/orders" | json '`  sees ${j.length} orders`'
   done
 }
 

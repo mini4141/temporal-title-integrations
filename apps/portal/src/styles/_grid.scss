@@ -84,6 +84,9 @@
       border: 0;
       text-align: left;
     }
+    td > small {
+      grid-column: 2;
+    }
     td[data-label]::before {
       content: attr(data-label);
       color: var(--ink-muted);

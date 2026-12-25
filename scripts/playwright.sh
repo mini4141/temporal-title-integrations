@@ -11,4 +11,4 @@ docker run "${ARGS[@]}" -v "$(host_path "$PWD/${OUT_DIR:-ci-out}"):/out" \
   "$PLAYWRIGHT_IMAGE" bash -c '
     cp /repo/tests/e2e/*.ts /repo/tests/e2e/package.json . &&
     { [ -d node_modules/@playwright/test ] || npm install --no-audit --no-fund --silent; } &&
-    npx playwright test "$@"' _ "$@"
+    NPM_CONFIG_UPDATE_NOTIFIER=false npx playwright test "$@"' _ "$@"

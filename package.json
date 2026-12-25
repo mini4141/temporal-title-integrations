@@ -7,7 +7,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "lint": "biome ci .",
+    "lint": "biome ci --colors=off .",
     "format": "biome check --write ."
   },
   "devDependencies": {
