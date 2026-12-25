@@ -1,0 +1,12 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="14.614870999999999">
+<testsuite name="portal.spec.ts" timestamp="2026-12-25T10:36:41.098Z" hostname="" tests="4" failures="0" skipped="0" time="13.811" errors="0">
+<testcase name="a reviewer creates, corrects and releases an order" classname="portal.spec.ts" time="5.034">
+</testcase>
+<testcase name="a malformed provider answer is rejected and shown" classname="portal.spec.ts" time="3.8">
+</testcase>
+<testcase name="roles: a reviewer cannot open the admin page or its API, an admin can" classname="portal.spec.ts" time="3.592">
+</testcase>
+<testcase name="tokens stay out of browser storage and the content security policy holds" classname="portal.spec.ts" time="1.385">
+</testcase>
+</testsuite>
+</testsuites>

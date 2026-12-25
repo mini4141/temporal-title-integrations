@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+server: nginx
+date: Fri, 25 Dec 2026 10:33:33 GMT
+content-type: text/html
+content-security-policy: default-src 'none'; script-src 'self'; style-src 'self' 'nonce-c736d155a1d728fd0e04200658f38377'; img-src 'self' data:; connect-src 'self' https://login.microsoftonline.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'
+x-content-type-options: nosniff
+referrer-policy: no-referrer
+cross-origin-opener-policy: same-origin
+permissions-policy: camera=(), geolocation=(), microphone=()
+strict-transport-security: max-age=31536000
+transfer-encoding: chunked
+

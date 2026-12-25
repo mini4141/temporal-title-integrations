@@ -78,3 +78,14 @@ test('trace', async ({ page }) => {
   await page.waitForTimeout(2000);
   await page.screenshot({ path: shot('07-trace') });
 });
+
+test('entra sign-in page', async ({ page }) => {
+  test.skip(!cloud, 'cloud only');
+  // Nothing is intercepted here: Entra ID accepts the client, the redirect address and the scope.
+  await page.goto('/orders');
+  await expect(page).toHaveURL(/login\.microsoftonline\.com/);
+  await expect(page.getByRole('textbox')).toBeVisible();
+  await expect(page.locator('body')).not.toContainText('AADSTS');
+  await page.waitForTimeout(2000); // the page fades in
+  await page.screenshot({ path: shot('04-cloud-entra-sign-in') });
+});

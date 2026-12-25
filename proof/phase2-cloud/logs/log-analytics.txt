@@ -1,0 +1,46 @@
+# Console logs of the worker about order CLOUD-103259
+TimeGenerated	Log_s
+2026-12-25T10:35:01.5395211Z	{"level":"warn","time":"2026-12-25T10:35:00.653Z","service":"worker","workflowId":"order-harbor-CLOUD-103259","activityType":"askProvider","attempt":1,"msg":"Activity failed"}
+2026-12-25T10:35:01.5395211Z	{"level":"warn","time":"2026-12-25T10:35:00.652Z","service":"worker","traceId":"c5a37a3a321ce6064c58d7c03c2dcfcb","order":"CLOUD-103259","provider":"court","malformed":false,"message":"court answered 404","msg":"provider call failed"}
+2026-12-25T10:35:02.6226324Z	{"level":"warn","time":"2026-12-25T10:35:01.718Z","service":"worker","workflowId":"order-harbor-CLOUD-103259","activityType":"askProvider","attempt":2,"msg":"Activity failed"}
+2026-12-25T10:35:02.6226324Z	{"level":"warn","time":"2026-12-25T10:35:01.718Z","service":"worker","traceId":"c5a37a3a321ce6064c58d7c03c2dcfcb","order":"CLOUD-103259","provider":"court","malformed":false,"message":"court answered 404","msg":"provider call failed"}
+2026-12-25T10:35:04.5357993Z	{"level":"warn","time":"2026-12-25T10:35:03.782Z","service":"worker","traceId":"c5a37a3a321ce6064c58d7c03c2dcfcb","order":"CLOUD-103259","provider":"court","malformed":false,"message":"court answered 404","msg":"provider call failed"}
+2026-12-25T10:35:04.5357993Z	{"level":"warn","time":"2026-12-25T10:35:03.782Z","service":"worker","workflowId":"order-harbor-CLOUD-103259","activityType":"askProvider","attempt":3,"msg":"Activity failed"}
+2026-12-25T10:35:08.4997956Z	{"level":"warn","time":"2026-12-25T10:35:07.839Z","service":"worker","workflowId":"order-harbor-CLOUD-103259","activityType":"askProvider","attempt":4,"msg":"Activity failed"}
+2026-12-25T10:35:08.4997956Z	{"level":"warn","time":"2026-12-25T10:35:07.838Z","service":"worker","traceId":"c5a37a3a321ce6064c58d7c03c2dcfcb","order":"CLOUD-103259","provider":"court","malformed":false,"message":"court answered 404","msg":"provider call failed"}
+2026-12-25T10:36:19.1428115Z	{"level":"warn","time":"2026-12-25T10:36:18.433Z","service":"worker","traceId":"c5a37a3a321ce6064c58d7c03c2dcfcb","order":"CLOUD-103259","provider":"court","malformed":false,"message":"The operation was aborted due to timeout","msg":"provider call failed"}
+2026-12-25T10:36:19.1428115Z	{"level":"warn","time":"2026-12-25T10:36:18.434Z","service":"worker","workflowId":"order-harbor-CLOUD-103259","activityType":"askProvider","attempt":5,"msg":"Activity failed"}
+2026-12-25T10:36:28.9805221Z	{"level":"warn","time":"2026-12-25T10:36:28.491Z","service":"worker","traceId":"c5a37a3a321ce6064c58d7c03c2dcfcb","order":"CLOUD-103259","provider":"court","malformed":false,"message":"The operation was aborted due to timeout","msg":"provider call failed"}
+2026-12-25T10:36:28.9805221Z	{"level":"warn","time":"2026-12-25T10:36:28.491Z","service":"worker","workflowId":"order-harbor-CLOUD-103259","activityType":"askProvider","attempt":6,"msg":"Activity failed"}
+2026-12-25T10:36:37.0153659Z	{"level":"info","time":"2026-12-25T10:36:35.617Z","service":"worker","workflowId":"order-harbor-CLOUD-103259","msg":"waiting for the reviewer"}
+2026-12-25T10:36:37.0153659Z	{"level":"info","time":"2026-12-25T10:36:36.134Z","service":"worker","traceId":"c5a37a3a321ce6064c58d7c03c2dcfcb","order":"CLOUD-103259","channel":"webhook","msg":"notification sent"}
+2026-12-25T10:36:37.0153659Z	{"level":"info","time":"2026-12-25T10:36:36.347Z","service":"worker","traceId":"c5a37a3a321ce6064c58d7c03c2dcfcb","order":"CLOUD-103259","channel":"email","msg":"notification sent"}
+
+# Spans per service and operation from Application Insights
+service	Name	spans	avg_ms
+api	pg.query:SELECT title	786	1.6
+worker	pg.query:SELECT title	249	2.7
+api	pg-pool.connect	212	1.6
+api	pg.query:BEGIN title	212	1.7
+api	pg.query:COMMIT title	212	1.5
+api	pg.query:
+ title	200	2.6
+worker	pg.query:INSERT title	133	3
+api	GET /api/orders	106	12.6
+worker	pg-pool.connect	95	5.7
+worker	pg.query:COMMIT title	95	4.5
+worker	pg.query:BEGIN title	95	2.5
+api	POST /api/graphql	85	17.5
+worker	pg.query:UPDATE title	47	2.8
+worker	RunActivity:askProvider	27	978.2
+worker	StartActivity:askProvider	21	5214.1
+api	GET /api/config	16	1
+worker	http://court/CourtRecords.asmx	13	1226.7
+api	GET /api/me	10	34.4
+api	pg.query:INSERT title	10	2
+worker	pg.connect	10	52.2
+api	POST /api/orders	8	42.5
+api	StartWorkflow:titleOrder	8	18.7
+worker	RunActivity:mergeReport	7	25.4
+worker	StartActivity:startGathering	7	80.9
+worker	RunActivity:startGathering	7	33.9

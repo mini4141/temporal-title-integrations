@@ -1,0 +1,11 @@
+verify-destroyed 2026-12-25T11:07:55Z
+ok    az group exists -n rg-temporal-title-integrations: false
+ok    resources tagged Project=temporal-title-integrations
+ok    managed resource group of the Container Apps environment
+ok    PostgreSQL servers
+ok    container registries
+ok    Log Analytics workspaces
+ok    soft-deleted Key Vaults
+ok    app registrations
+ok    deleted app registrations
+verify-destroyed: nothing left

@@ -1,0 +1,20 @@
+# claims of the access token the API verified against the JWKS of the identity provider
+{
+ "alg": "RS256",
+ "iss": "https://login.microsoftonline.com/<id>/v2.0",
+ "aud": "<id>",
+ "roles": [
+  "harbor.reviewer"
+ ]
+}
+# requests
+no token                      GET /api/orders         401
+changed signature             GET /api/orders         401
+harbor reviewer               GET /api/orders         200
+harbor reviewer               GET /api/admin/summary  403
+harbor admin                  GET /api/admin/summary  200
+# the same endpoint answers per tenant
+Harbor Title Group: role reviewer
+  sees 7 orders
+Cove Settlement: role reviewer
+  sees 0 orders

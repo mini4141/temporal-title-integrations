@@ -1,6 +1,6 @@
 # Progress
 
-Cloud window: started 2026-12-25 10:20 UTC, hard limit 2 hours.
+Cloud window: 2026-12-25 10:21 to 11:08 UTC, 47 minutes. Verified empty afterwards.
 
 ## Machine baseline (2026-12-25, before the build)
 
@@ -12,9 +12,9 @@ Cloud window: started 2026-12-25 10:20 UTC, hard limit 2 hours.
 
 - [x] Phase 0, scaffold
 - [x] Phase 1, local
-- [ ] Phase 2, cloud showcase
-- [ ] Phase 3, destroy
-- [ ] Phase 4, write-up
+- [x] Phase 2, cloud showcase
+- [x] Phase 3, destroy
+- [x] Phase 4, write-up
 
 ## Coverage (SPECS.md section 2)
 
@@ -48,9 +48,9 @@ Cloud window: started 2026-12-25 10:20 UTC, hard limit 2 hours.
 
 ## Phase 2 proof (SPECS.md section 10)
 
-- [ ] `screenshots/01-cloud-dashboard.png`, `02-cloud-drill.png`
-- [ ] `logs/cloud-drill.txt`, `resources.txt`
+- [x] `screenshots/01-cloud-dashboard.png`, `02-cloud-drill.png`
+- [x] `logs/cloud-drill.txt`, `resources.txt`
 
 ## Phase 3 (SPECS.md section 11)
 
-- [ ] `scripts/destroy.sh`, `phase3-destroy/verify-destroyed.txt` with nothing left
+- [x] `scripts/destroy.sh`, `phase3-destroy/verify-destroyed.txt` with nothing left

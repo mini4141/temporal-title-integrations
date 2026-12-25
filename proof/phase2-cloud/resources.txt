@@ -1,0 +1,63 @@
+# Captured 2026-12-25T10:38:37Z
+# Resources in rg-temporal-title-integrations
+Kind                                                   Name
+-----------------------------------------------------  ------------------------------------------------------
+Microsoft.ContainerRegistry/registries                 acrttikivxm
+Microsoft.KeyVault/vaults                              kv-tti-kivxm
+Microsoft.ManagedIdentity/userAssignedIdentities       id-tti-apps
+Microsoft.Network/privateDnsZones                      tti-kivxm.private.postgres.database.azure.com
+Microsoft.Network/virtualNetworks                      vnet-tti
+Microsoft.OperationalInsights/workspaces               law-tti-kivxm
+Microsoft.Network/privateDnsZones/virtualNetworkLinks  tti-kivxm.private.postgres.database.azure.com/postgres
+Microsoft.Insights/components                          appi-tti-kivxm
+Microsoft.App/managedEnvironments                      cae-tti
+Microsoft.DBforPostgreSQL/flexibleServers              psql-tti-kivxm
+Microsoft.App/jobs                                     db-migrate
+Microsoft.App/containerApps                            api
+Microsoft.App/containerApps                            temporal
+Microsoft.App/containerApps                            portal
+Microsoft.App/containerApps                            tax
+Microsoft.App/containerApps                            sink
+Microsoft.App/containerApps                            records
+Microsoft.App/containerApps                            court
+Microsoft.App/containerApps                            temporal-ui
+Microsoft.App/containerApps                            worker
+Microsoft.App/containerApps                            mail
+microsoft.insights/actiongroups                        Application Insights Smart Detection
+
+# Container apps
+App          State    External    Transport
+-----------  -------  ----------  -----------
+portal       Running  True        Auto
+tax          Running  False       Auto
+api          Running  False       Auto
+temporal     Running  False       Tcp
+sink         Running  True        Auto
+records      Running  False       Auto
+court        Running  False       Auto
+worker       Running
+temporal-ui  Running  True        Auto
+mail         Running  False       Tcp
+
+# PostgreSQL
+Name            Version    Sku               State    PublicAccess
+--------------  ---------  ----------------  -------  --------------
+psql-tti-kivxm  17         Standard_D2ds_v4  Ready    Disabled
+
+# Entra ID app registrations
+Name                     Roles    SpaRedirects
+-----------------------  -------  --------------
+tti-svc-harbor-reviewer  0        0
+tti-svc-cove-reviewer    0        0
+tti-svc-harbor-admin     0        0
+tti-api                  4        0
+tti-portal               0        1
+
+# Key Vault secrets (names only)
+admin-database-url
+app-database-url
+app-db-password
+appinsights
+svc-cove-reviewer
+svc-harbor-admin
+svc-harbor-reviewer

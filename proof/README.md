@@ -25,3 +25,24 @@ Everything here is produced by `scripts/test-all.sh` and `scripts/capture-proof.
 | [tests/workflow.xml](phase1-local/tests/workflow.xml) | Retry, signal, timer and rejected payload with skipped time |
 | [tests/integration.xml](phase1-local/tests/integration.xml) | Row level security, idempotency, roles, versions and events on a real PostgreSQL |
 | [tests/playwright.xml](phase1-local/tests/playwright.xml) | Sign-in, create, correct, release; roles; no token in browser storage |
+
+## Phase 2: Azure
+
+| Artifact | What it proves |
+|---|---|
+| [screenshots/01-cloud-dashboard.png](phase2-cloud/screenshots/01-cloud-dashboard.png) | The portal on Container Apps with live orders |
+| [screenshots/02-cloud-drill.png](phase2-cloud/screenshots/02-cloud-drill.png) | The cloud drill order: outage, gap without a worker, recovery, one message per channel |
+| [screenshots/03-cloud-temporal-history.png](phase2-cloud/screenshots/03-cloud-temporal-history.png) | The same order in Temporal, worked on by two workers |
+| [screenshots/04-cloud-entra-sign-in.png](phase2-cloud/screenshots/04-cloud-entra-sign-in.png) | The portal's own redirect is accepted by Entra ID |
+| [logs/cloud-drill.txt](phase2-cloud/logs/cloud-drill.txt) | Provider and worker revisions deactivated, order finished exactly once |
+| [logs/auth.txt](phase2-cloud/logs/auth.txt) | Tokens issued by Entra ID: claims, refused and accepted requests |
+| [logs/log-analytics.txt](phase2-cloud/logs/log-analytics.txt) | Worker logs and OpenTelemetry spans read back from Azure Monitor |
+| [logs/headers.txt](phase2-cloud/logs/headers.txt) | Security headers of the public portal |
+| [tests/playwright.xml](phase2-cloud/tests/playwright.xml) | The browser tests against Azure, with Entra ID tokens of service clients |
+| [resources.txt](phase2-cloud/resources.txt) | Deployed resources, app registrations, names of the vault secrets |
+
+## Phase 3: destroy
+
+| Artifact | What it proves |
+|---|---|
+| [verify-destroyed.txt](phase3-destroy/verify-destroyed.txt) | Resource group, tagged resources, vault and app registrations are gone, also from the recycle bins |

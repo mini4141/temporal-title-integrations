@@ -1,0 +1,14 @@
+10:34:20 deactivate the SOAP provider
+order CLOUD-103259 created (201)
+CLOUD-103259 gathering: court retrying after 3, records done after 1, tax done after 1
+10:35:02 deactivate the worker
+10:35:38 no worker is running:
+CLOUD-103259 gathering: court retrying after 4, records done after 1, tax done after 1
+10:35:39 activate both
+CLOUD-103259 review: court done after 7, records done after 1, tax done after 1
+CLOUD-103259 released: court done after 7, records done after 1, tax done after 1
+PASS  order state: released
+PASS  stored payloads: court records tax
+PASS  repeated create request: 200
+PASS  deliveries counted by the receiver: email webhook
+drill passed: the order finished exactly once

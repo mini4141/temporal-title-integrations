@@ -46,7 +46,7 @@ replicas() {
 resources() {
   echo "# Captured $(date -u +%FT%TZ)"
   echo "# Resources in $RG"
-  az resource list --subscription "$SUB" -g "$RG" --query '[].{type:type,name:name}' -o table
+  az resource list --subscription "$SUB" -g "$RG" --query '[].{kind:type,name:name}' -o table
   echo; echo "# Container apps"
   az containerapp list --subscription "$SUB" -g "$RG" --query '[].{app:name,state:properties.runningStatus,external:properties.configuration.ingress.external,transport:properties.configuration.ingress.transport}' -o table
   echo; echo "# PostgreSQL"
@@ -57,10 +57,15 @@ resources() {
   az keyvault secret list --subscription "$SUB" --vault-name "$(out key_vault)" --query '[].name' -o tsv
 }
 
-query() { az monitor log-analytics query --workspace "$(out workspace_id)" --analytics-query "$1" -o "${2:-table}"; }
+# query <KQL>: tab separated rows. Uses the REST API, because the CLI command needs a preview extension.
+query() {
+  az rest --method post --resource https://api.loganalytics.io --url "https://api.loganalytics.io/v1/workspaces/$(out workspace_id)/query" \
+    --body "$(node -p 'JSON.stringify({query: process.argv[1]})' "$1")" |
+    json '[j.tables[0].columns.map(c=>c.name),...j.tables[0].rows].map(r=>r.join("\t")).join("\n")'
+}
 log_analytics() {
   echo "# Console logs of the worker about order $DRILL_ORDER"
-  query "ContainerAppConsoleLogs_CL | where ContainerAppName_s == 'worker' and Log_s has '$DRILL_ORDER' | order by TimeGenerated asc | project TimeGenerated, Log_s | take 30" tsv
+  query "ContainerAppConsoleLogs_CL | where ContainerAppName_s == 'worker' and Log_s has '$DRILL_ORDER' | order by TimeGenerated asc | project TimeGenerated, Log_s | take 30"
   echo; echo "# Spans per service and operation from Application Insights"
   query "union AppRequests, AppDependencies | summarize spans=count(), avg_ms=round(avg(DurationMs),1) by service=AppRoleName, Name | order by spans desc | take 25"
 }

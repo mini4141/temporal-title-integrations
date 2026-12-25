@@ -18,3 +18,5 @@
 | 2026-12-25 | Azure PostgreSQL uses `GP_Standard_D2ds_v4` instead of Burstable B1ms. | B1ms is refused in southeastasia for this subscription; the server lives for the showcase only. |
 | 2026-12-25 | In the cloud the browser tests do not type a password into Entra ID. They answer the redirect themselves and use an access token that Entra ID issued to a service client with the same role. | No user accounts or passwords are created in the directory. The API still checks a real Entra ID token. |
 | 2026-12-25 | Log Analytics keeps 30 days. | The lowest value the SKU accepts; the workspace is destroyed with the stack. |
+| 2026-12-25 | Application logs are read through `az rest`, not `az monitor log-analytics query`. | The CLI command needs a preview extension on the PC. |
+| 2026-12-25 | The worker compiles its workflow bundle at start. | It takes about three seconds and saves a build step. |

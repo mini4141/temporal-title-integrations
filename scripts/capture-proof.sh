@@ -47,10 +47,10 @@ else
   cloud_env
   resources | redact > "$OUT/resources.txt"
   curl -sI "$BASE_URL/" | redact > "$OUT/logs/headers.txt"
-  auth_checks "$BASE_URL" cloud_token | redact > "$OUT/logs/auth.txt"
   scripts/cloud-drill.sh | tee "$OUT/logs/cloud-drill.txt"
   JUNIT=tests/playwright.xml scripts/playwright.sh portal.spec.ts
   scripts/playwright.sh proof.capture.ts
+  auth_checks "$BASE_URL" cloud_token | redact > "$OUT/logs/auth.txt"
   log_analytics | redact > "$OUT/logs/log-analytics.txt"
 fi
 rm -f "$OUT/tests/ignore.xml"
