@@ -1,0 +1,18 @@
+
+ RUN  v5.1.2 /repo
+
+ ✓ packages/schemas/test/schemas.test.ts (2 tests) 26ms
+ ✓ apps/portal/test/report-form.test.ts (2 tests) 23ms
+ ✓ packages/adapters/test/adapters.test.ts (4 tests) 2824ms
+   ✓ provider adapters (4)
+     ✓ REST: tax status in cents 550ms
+     ✓ GraphQL: deeds and liens 652ms
+     ✓ SOAP: judgments with US dates and thousands separators 728ms
+     ✓ rejects an answer of the wrong shape 682ms
+
+ Test Files  3 passed (3)
+      Tests  8 passed (8)
+   Start at  10:17:30
+   Duration  5.17s (import 48%, tests 38%, transform 14%, worker 1%)
+
+JUNIT report written to /out/unit.xml

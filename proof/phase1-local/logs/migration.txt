@@ -1,0 +1,9 @@
+# first run, then a repeated run
+{"level":"info","time":"2026-12-25T10:09:39.537Z","service":"legacy-migrate","tenant":"harbor","mysql":36,"postgres":36,"inserted":36,"match":true,"msg":"legacy orders moved"}
+{"level":"info","time":"2026-12-25T10:09:39.621Z","service":"legacy-migrate","tenant":"cove","mysql":24,"postgres":24,"inserted":24,"match":true,"msg":"legacy orders moved"}
+{"level":"info","time":"2026-12-25T10:11:59.329Z","service":"legacy-migrate","tenant":"harbor","mysql":36,"postgres":36,"inserted":0,"match":true,"msg":"legacy orders moved"}
+{"level":"info","time":"2026-12-25T10:11:59.355Z","service":"legacy-migrate","tenant":"cove","mysql":24,"postgres":24,"inserted":0,"match":true,"msg":"legacy orders moved"}
+{"level":"info","time":"2026-12-25T10:17:16.043Z","service":"legacy-migrate","tenant":"harbor","mysql":36,"postgres":36,"inserted":0,"match":true,"msg":"legacy orders moved"}
+{"level":"info","time":"2026-12-25T10:17:16.065Z","service":"legacy-migrate","tenant":"cove","mysql":24,"postgres":24,"inserted":0,"match":true,"msg":"legacy orders moved"}
+{"level":"info","time":"2026-12-25T10:19:24.911Z","service":"legacy-migrate","tenant":"harbor","mysql":36,"postgres":36,"inserted":0,"match":true,"msg":"legacy orders moved"}
+{"level":"info","time":"2026-12-25T10:19:24.933Z","service":"legacy-migrate","tenant":"cove","mysql":24,"postgres":24,"inserted":0,"match":true,"msg":"legacy orders moved"}

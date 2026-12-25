@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="6" failures="0" errors="0" time="10.444976063">
+    <testsuite name="tests/integration/database.test.ts" timestamp="2026-12-25T10:17:45.391Z" hostname="45b430b8daf0" tests="6" failures="0" errors="0" skipped="0" time="10.444976063">
+        <testcase classname="tests/integration/database.test.ts" name="row level security &gt; hides the orders of one tenant from another, in the API and in plain SQL" time="0.276123714">
+        </testcase>
+        <testcase classname="tests/integration/database.test.ts" name="idempotency &gt; starts one workflow for a repeated request" time="0.105442806">
+        </testcase>
+        <testcase classname="tests/integration/database.test.ts" name="idempotency &gt; merges and releases once when activities run twice, and keeps payloads immutable" time="0.254837713">
+        </testcase>
+        <testcase classname="tests/integration/database.test.ts" name="API &gt; refuses missing, foreign and under-privileged tokens" time="0.029386101">
+        </testcase>
+        <testcase classname="tests/integration/database.test.ts" name="API &gt; saves an edited version, refuses a stale one and finds it with GraphQL" time="0.164839609">
+        </testcase>
+        <testcase classname="tests/integration/database.test.ts" name="API &gt; streams events of the own tenant only" time="0.127559207">
+        </testcase>
+    </testsuite>
+</testsuites>

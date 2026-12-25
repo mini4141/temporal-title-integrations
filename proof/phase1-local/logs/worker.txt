@@ -1,0 +1,7 @@
+{"level":"warn","time":"2026-12-25T10:18:50.880Z","service":"worker","traceId":"058d80ab2739ee3e27c25793ffed65fe","order":"DRILL-101844","provider":"court","malformed":false,"message":"fetch failed (ENOTFOUND)","msg":"provider call failed"}
+{"level":"warn","time":"2026-12-25T10:18:50.882Z","service":"worker","workflowId":"order-harbor-DRILL-101844","activityType":"askProvider","attempt":1,"msg":"Activity failed"}
+{"level":"warn","time":"2026-12-25T10:18:55.805Z","service":"worker","traceId":"058d80ab2739ee3e27c25793ffed65fe","order":"DRILL-101844","provider":"court","malformed":false,"message":"fetch failed (ENOTFOUND)","msg":"provider call failed"}
+{"level":"warn","time":"2026-12-25T10:18:55.806Z","service":"worker","workflowId":"order-harbor-DRILL-101844","activityType":"askProvider","attempt":2,"msg":"Activity failed"}
+{"level":"info","time":"2026-12-25T10:19:18.251Z","service":"worker","workflowId":"order-harbor-DRILL-101844","msg":"waiting for the reviewer"}
+{"level":"info","time":"2026-12-25T10:19:18.572Z","service":"worker","traceId":"058d80ab2739ee3e27c25793ffed65fe","order":"DRILL-101844","channel":"email","msg":"notification sent"}
+{"level":"info","time":"2026-12-25T10:19:18.599Z","service":"worker","traceId":"058d80ab2739ee3e27c25793ffed65fe","order":"DRILL-101844","channel":"webhook","msg":"notification sent"}

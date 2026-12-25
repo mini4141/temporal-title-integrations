@@ -1,5 +1,7 @@
 # Progress
 
+Cloud window: started 2026-12-25 10:20 UTC, hard limit 2 hours.
+
 ## Machine baseline (2026-12-25, before the build)
 
 - Free on C: 43 GB of 238 GB. `docker_data.vhdx`: 11.06 GiB.
@@ -9,40 +11,40 @@
 ## Phases
 
 - [x] Phase 0, scaffold
-- [ ] Phase 1, local
+- [x] Phase 1, local
 - [ ] Phase 2, cloud showcase
 - [ ] Phase 3, destroy
 - [ ] Phase 4, write-up
 
 ## Coverage (SPECS.md section 2)
 
-- [ ] Node.js 26, TypeScript, native Temporal API: `apps/`, `apps/worker/src/workflows/deadline.ts`
-- [ ] Temporal.io durable workflows: `apps/worker/src/workflows/`
-- [ ] PostgreSQL JSONB, GIN index, state correlation: `db/migrations/`, `logs/explain.txt`
-- [ ] REST, GraphQL and SOAP integration: `packages/adapters/`
-- [ ] OIDC, OAuth 2.0, JWT and JWKS: `apps/api/src/auth.ts`, `logs/auth.txt`
-- [ ] Retry, idempotency, outbox: `apps/worker/src/activities.ts`, drill log
-- [ ] Automated integration tests: `tests/integration/`
-- [ ] Real-time telemetry with SSE: `apps/api/src/events.ts`
-- [ ] Angular and TypeScript: `apps/portal/`
-- [ ] RxJS and Reactive Forms: `apps/portal/src/app/review/`
-- [ ] OIDC in the browser, client-side RBAC: `apps/portal/src/app/core/`
-- [ ] Data-dense dashboard with editing: `apps/portal/src/app/dashboard/`
-- [ ] SCSS architecture, responsive, white label: `apps/portal/src/styles/`
-- [ ] Playwright and unit tests: `tests/e2e/`, test reports
-- [ ] Secure frontend practices: `apps/portal/nginx.conf.template`, `logs/headers.txt`
-- [ ] Backend for frontend: `apps/api/`
-- [ ] Migration from legacy MySQL: `tools/migrate/`, `logs/migration.txt`
+- [x] Node.js 26, TypeScript, native Temporal API: `apps/`, `apps/worker/src/workflows/deadline.ts`
+- [x] Temporal.io durable workflows: `apps/worker/src/workflows/`
+- [x] PostgreSQL JSONB, GIN index, state correlation: `db/migrations/`, `logs/explain.txt`
+- [x] REST, GraphQL and SOAP integration: `packages/adapters/`
+- [x] OIDC, OAuth 2.0, JWT and JWKS: `apps/api/src/auth.ts`, `logs/auth.txt`
+- [x] Retry, idempotency, outbox: `apps/worker/src/activities.ts`, drill log
+- [x] Automated integration tests: `tests/integration/`
+- [x] Real-time telemetry with SSE: `apps/api/src/events.ts`
+- [x] Angular and TypeScript: `apps/portal/`
+- [x] RxJS and Reactive Forms: `apps/portal/src/app/review/`
+- [x] OIDC in the browser, client-side RBAC: `apps/portal/src/app/core/`
+- [x] Data-dense dashboard with editing: `apps/portal/src/app/dashboard/`
+- [x] SCSS architecture, responsive, white label: `apps/portal/src/styles/`
+- [x] Playwright and unit tests: `tests/e2e/`, test reports
+- [x] Secure frontend practices: `apps/portal/nginx.conf.template`, `logs/headers.txt`
+- [x] Backend for frontend: `apps/api/`
+- [x] Migration from legacy MySQL: `tools/migrate/`, `logs/migration.txt`
 
 ## Phase 1 proof (SPECS.md section 9)
 
-- [ ] `tests/`: Vitest, workflow and Playwright reports
-- [ ] `logs/`: drill, migration counts, EXPLAIN plans, auth and security headers
-- [ ] `screenshots/01-dashboard.png`
-- [ ] `screenshots/02-temporal-history.png`
-- [ ] `screenshots/03-review-form.png`
-- [ ] `screenshots/04-tenant-a-theme.png`
-- [ ] `screenshots/05-tenant-b-mobile.png`
+- [x] `tests/`: Vitest, workflow and Playwright reports
+- [x] `logs/`: drill, migration counts, EXPLAIN plans, auth and security headers
+- [x] `screenshots/01-dashboard.png`
+- [x] `screenshots/02-temporal-history.png`
+- [x] `screenshots/03-review-form.png`
+- [x] `screenshots/04-tenant-a-theme.png`
+- [x] `screenshots/05-tenant-b-mobile.png`
 
 ## Phase 2 proof (SPECS.md section 10)
 

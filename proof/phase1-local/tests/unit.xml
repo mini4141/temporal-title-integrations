@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="8" failures="0" errors="0" time="2.872899669">
+    <testsuite name="apps/portal/test/report-form.test.ts" timestamp="2026-12-25T10:17:36.066Z" hostname="f2a0c40f3873" tests="2" failures="0" errors="0" skipped="0" time="0.022815402">
+        <testcase classname="apps/portal/test/report-form.test.ts" name="turns a report into a form and back without changing it" time="0.014995602">
+        </testcase>
+        <testcase classname="apps/portal/test/report-form.test.ts" name="marks a wrong amount and an incomplete new row" time="0.0045883">
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/adapters/test/adapters.test.ts" timestamp="2026-12-25T10:17:36.090Z" hostname="f2a0c40f3873" tests="4" failures="0" errors="0" skipped="0" time="2.824056264">
+        <testcase classname="packages/adapters/test/adapters.test.ts" name="provider adapters &gt; REST: tax status in cents" time="0.550278648">
+        </testcase>
+        <testcase classname="packages/adapters/test/adapters.test.ts" name="provider adapters &gt; GraphQL: deeds and liens" time="0.651500756">
+        </testcase>
+        <testcase classname="packages/adapters/test/adapters.test.ts" name="provider adapters &gt; SOAP: judgments with US dates and thousands separators" time="0.728382424">
+        </testcase>
+        <testcase classname="packages/adapters/test/adapters.test.ts" name="provider adapters &gt; rejects an answer of the wrong shape" time="0.681833219">
+        </testcase>
+    </testsuite>
+    <testsuite name="packages/schemas/test/schemas.test.ts" timestamp="2026-12-25T10:17:36.133Z" hostname="f2a0c40f3873" tests="2" failures="0" errors="0" skipped="0" time="0.026028003">
+        <testcase classname="packages/schemas/test/schemas.test.ts" name="accepts a complete report" time="0.011762101">
+        </testcase>
+        <testcase classname="packages/schemas/test/schemas.test.ts" name="names the field that is wrong" time="0.0012986">
+        </testcase>
+    </testsuite>
+</testsuites>

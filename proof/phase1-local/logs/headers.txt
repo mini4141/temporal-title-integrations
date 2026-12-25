@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Fri, 25 Dec 2026 10:19:34 GMT
+Content-Type: text/html
+Connection: keep-alive
+Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'nonce-e5fdce95e460709b4ba8402cfda553f4'; img-src 'self' data:; connect-src 'self' http://localhost:8089; form-action 'self'; frame-ancestors 'none'; base-uri 'self'
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+Cross-Origin-Opener-Policy: same-origin
+Permissions-Policy: camera=(), geolocation=(), microphone=()
+Strict-Transport-Security: max-age=31536000
+

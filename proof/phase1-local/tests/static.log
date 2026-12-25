@@ -1,0 +1,47 @@
+$ tsc --noEmit
+$ biome ci --colors=off .
+/repo/biome.json:27:13 deserialize  DEPRECATED  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i The use of the recommended field has been deprecated, and will removed in the next major version of Biome. Use preset instead.
+  
+    25 │     }
+    26 │   },
+  > 27 │   "linter": {
+       │             ^
+  > 28 │     "rules": {
+        ...
+  > 33 │     }
+  > 34 │   },
+       │   ^
+    35 │   "overrides": [
+    36 │     {
+  
+  i Migrate the configuration with the proper command
+  
+  $ biome migrate
+  
+
+biome.json:27:13 deserialize  DEPRECATED  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i The use of the recommended field has been deprecated, and will removed in the next major version of Biome. Use preset instead.
+  
+    25 │     }
+    26 │   },
+  > 27 │   "linter": {
+       │             ^
+  > 28 │     "rules": {
+        ...
+  > 33 │     }
+  > 34 │   },
+       │   ^
+    35 │   "overrides": [
+    36 │     {
+  
+  i Migrate the configuration with the proper command
+  
+  $ biome migrate
+  
+
+Checked 79 files in 153ms. No fixes applied.
+Found 1 info.
+$ ngc -p tsconfig.app.json --noEmit

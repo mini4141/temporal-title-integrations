@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="4" failures="0" errors="0" time="13.692740977">
+    <testsuite name="apps/worker/test/workflow.test.ts" timestamp="2026-12-25T10:17:46.665Z" hostname="373ccc1a29c1" tests="4" failures="0" errors="0" skipped="0" time="13.692740977">
+        <testcase classname="apps/worker/test/workflow.test.ts" name="order workflow with skipped time &gt; retries a provider until it answers, then releases on the first signal and notifies once per channel" time="5.374995868">
+        </testcase>
+        <testcase classname="apps/worker/test/workflow.test.ts" name="order workflow with skipped time &gt; escalates when the reviewer misses the deadline" time="1.983989203">
+        </testcase>
+        <testcase classname="apps/worker/test/workflow.test.ts" name="order workflow with skipped time &gt; goes on without a provider whose answer is malformed, and does not ask again" time="1.455083876">
+        </testcase>
+        <testcase classname="apps/worker/test/workflow.test.ts" name="sets the deadline to 17:00 on the next business day, across a weekend and the clock change" time="0.0006865">
+        </testcase>
+    </testsuite>
+</testsuites>

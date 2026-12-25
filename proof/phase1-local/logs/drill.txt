@@ -1,0 +1,15 @@
+10:18:45 stop the SOAP provider
+order DRILL-101844 created (201)
+DRILL-101844 gathering: court running after 3, records done after 1, tax done after 1
+10:18:58 SIGKILL the worker
+10:19:08 still down, nobody works on the order:
+DRILL-101844 gathering: court running after 3, records done after 1, tax done after 1
+10:19:08 start the SOAP provider and a new worker
+DRILL-101844 review: court done after 4, records done after 1, tax done after 1
+DRILL-101844 released: court done after 4, records done after 1, tax done after 1
+PASS  order state: released
+PASS  stored payloads: court records tax
+PASS  repeated create request: 200
+PASS  deliveries counted by the receiver: email webhook
+drill passed: the order finished exactly once
+workflow runs with this id: 1

@@ -1,0 +1,5 @@
+completed
+success
+success  Terraform format and validate
+success  Types, lint, unit, workflow, database
+success  Full stack, Playwright, outage and crash drill

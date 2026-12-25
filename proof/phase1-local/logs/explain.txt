@@ -1,0 +1,33 @@
+== 1. Body of search_documents(): the GIN index finds the matches, then the tenant filter applies
+                                        QUERY PLAN                                         
+-------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on documents d (actual time=0.056..0.248 rows=115 loops=1)
+   Recheck Cond: (body @> '{"taxes": {"status": "delinquent"}}'::jsonb)
+   Filter: (tenant_id = (InitPlan 1).col1)
+   Rows Removed by Filter: 108
+   Heap Blocks: exact=106
+   InitPlan 1
+     ->  Result (actual time=0.006..0.006 rows=1 loops=1)
+   ->  Bitmap Index Scan on documents_body_idx (actual time=0.032..0.032 rows=223 loops=1)
+         Index Cond: (body @> '{"taxes": {"status": "delinquent"}}'::jsonb)
+(9 rows)
+
+== 2. The same filter written by the restricted role. Sequential scans are discouraged, and still the index cannot be used
+                                               QUERY PLAN                                               
+--------------------------------------------------------------------------------------------------------
+ Seq Scan on documents d (actual time=168.162..171.494 rows=115 loops=1)
+   Filter: ((tenant_id = (InitPlan 1).col1) AND (body @> '{"taxes": {"status": "delinquent"}}'::jsonb))
+   Rows Removed by Filter: 19961
+   InitPlan 1
+     ->  Result (actual time=0.029..0.029 rows=1 loops=1)
+(5 rows)
+
+== 3. Orders grid of one tenant
+                                            QUERY PLAN                                            
+--------------------------------------------------------------------------------------------------
+ Index Scan using orders_tenant_id_number_key on orders (actual time=0.038..0.039 rows=1 loops=1)
+   Index Cond: ((tenant_id = (InitPlan 1).col1) AND (number = 'PLAN-4242'::text))
+   InitPlan 1
+     ->  Result (actual time=0.007..0.007 rows=1 loops=1)
+(4 rows)
+
