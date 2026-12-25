@@ -1,0 +1,113 @@
+@if (order(); as o) {
+  <section class="page">
+    <div class="page__head">
+      <a routerLink="/orders" class="back">Orders</a>
+      <h1>{{ o.number }}</h1>
+      <span class="state state--{{ o.state }}" data-testid="state">{{ o.state }}</span>
+    </div>
+    @if (message()) {
+      <p class="notice" role="status">{{ message() }}</p>
+    }
+
+    <div class="review">
+      <div class="review__main">
+        @for (p of o.providers; track p.provider) {
+          @if (p.state === 'rejected') {
+            <p class="error error--box" data-testid="rejected">
+              The {{ p.provider }} provider sent an answer that does not fit the schema. Complete that part by hand.
+              <small>{{ p.error }}</small>
+            </p>
+          }
+        }
+        @if (form) {
+          <form [formGroup]="form" (ngSubmit)="save()">
+            <fieldset class="panel form-grid" formGroupName="property">
+              <legend>Property</legend>
+              <label class="field">Parcel<input formControlName="parcel" /></label>
+              <label class="field field--wide">Address
+                <input formControlName="address" />
+                @if (form.controls.property.controls.address.invalid) { <span class="error">Required</span> }
+              </label>
+              <label class="field">County<input formControlName="county" /></label>
+            </fieldset>
+            <fieldset class="panel form-grid" formGroupName="taxes">
+              <legend>Taxes</legend>
+              <label class="field">Year<input type="number" formControlName="year" /></label>
+              <label class="field">Amount due (USD)
+                <input inputmode="decimal" formControlName="amount" />
+                @if (form.controls.taxes.controls.amount.invalid) { <span class="error">Enter an amount such as 1250.50</span> }
+              </label>
+              <label class="field">Status
+                <select formControlName="status">
+                  <option value="paid">Paid</option>
+                  <option value="due">Due</option>
+                  <option value="delinquent">Delinquent</option>
+                </select>
+              </label>
+            </fieldset>
+
+            @for (section of sections; track section.key) {
+              <fieldset class="panel" [formArrayName]="section.key">
+                <legend>{{ section.title }}</legend>
+                @for (row of rows(section.key); track row; let i = $index) {
+                  <div class="row" [formGroupName]="i">
+                    @for (column of section.columns; track column.key) {
+                      <label class="field">{{ column.label }}
+                        <input
+                          [type]="column.type === 'date' ? 'date' : 'text'"
+                          [attr.inputmode]="column.type === 'money' ? 'decimal' : null"
+                          [formControlName]="column.key"
+                        />
+                        @if (row.get(column.key); as control) {
+                          @if (control.invalid && (control.touched || control.dirty)) {
+                            <span class="error">
+                              @if (control.hasError('money')) { Enter an amount such as 1250.50 }
+                              @else if (control.hasError('pattern')) { Use the form 2019-004211 }
+                              @else { Required }
+                            </span>
+                          }
+                        }
+                      </label>
+                    }
+                    @if (o.state === 'review') {
+                      <button type="button" class="button button--quiet" (click)="remove(section.key, i)">Remove</button>
+                    }
+                  </div>
+                } @empty { <p class="muted">None found.</p> }
+                @if (o.state === 'review') {
+                  <button type="button" class="button button--quiet" (click)="add(section.key, section.columns)">
+                    Add to {{ section.title.toLowerCase() }}
+                  </button>
+                }
+              </fieldset>
+            }
+            <label class="field panel">Notes<textarea rows="2" formControlName="notes"></textarea></label>
+
+            @if (o.state === 'review') {
+              <div class="actions">
+                <button type="submit" class="button" [disabled]="busy() || form.pristine || form.invalid">Save version</button>
+                <button type="button" class="button button--accent" [disabled]="busy() || form.dirty" (click)="release()">
+                  Release report
+                </button>
+                @if (form.invalid) { <span class="error">Correct the marked fields first.</span> }
+              </div>
+            }
+          </form>
+        } @else {
+          <p class="panel muted">The report appears here once every provider has answered.</p>
+        }
+      </div>
+
+      <aside class="panel timeline">
+        <h2>Progress</h2>
+        <ol>
+          @for (event of o.events; track event.id) {
+            <li class="timeline__item timeline__item--{{ event.type.split('.')[1] }}">
+              <time>{{ event.at | date: 'HH:mm:ss' }}</time> {{ describe(event) }}
+            </li>
+          } @empty { <li>{{ o.source === 'legacy' ? 'Moved from the legacy store.' : 'Waiting for the workflow.' }}</li> }
+        </ol>
+      </aside>
+    </div>
+  </section>
+}

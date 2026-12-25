@@ -1,0 +1,10 @@
+.git
+.local
+**/node_modules
+**/dist
+**/.angular
+**/.terraform
+proof
+docs
+infra
+*.md

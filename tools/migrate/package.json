@@ -1,0 +1,11 @@
+{
+  "name": "@title/migrate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@title/platform": "workspace:*",
+    "@title/schemas": "workspace:*",
+    "mysql2": "^3.27.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tax",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["year", "amountDueCents", "status"],
+  "properties": {
+    "year": { "type": "integer", "minimum": 1900 },
+    "amountDueCents": { "type": "integer", "minimum": 0 },
+    "status": { "type": "string", "enum": ["paid", "due", "delinquent"] }
+  }
+}

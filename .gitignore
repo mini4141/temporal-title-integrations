@@ -1,0 +1,13 @@
+.local/
+.env
+node_modules/
+dist/
+.angular/
+.pnpm-store/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+test-results/
+playwright-report/
+ci-out/

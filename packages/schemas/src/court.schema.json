@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "court",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["judgments"],
+  "properties": {
+    "judgments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["caseNumber", "debtor", "amountCents", "filedOn"],
+        "properties": {
+          "caseNumber": { "type": "string", "minLength": 1 },
+          "debtor": { "type": "string", "minLength": 1 },
+          "amountCents": { "type": "integer", "minimum": 0 },
+          "filedOn": { "type": "string", "format": "date" }
+        }
+      }
+    }
+  }
+}

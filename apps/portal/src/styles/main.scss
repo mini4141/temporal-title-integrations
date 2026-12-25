@@ -1,0 +1,44 @@
+@use "tokens" as t;
+@use "mixins" as m;
+@use "layout";
+@use "controls";
+@use "grid";
+@use "review";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+  font:
+    0.9375rem / 1.45 system-ui,
+    "Segoe UI",
+    sans-serif;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.2;
+}
+h1 {
+  font-size: 1.5rem;
+}
+h2 {
+  font-size: 1.0625rem;
+}
+
+a {
+  color: var(--brand-primary);
+  @include m.focus-ring;
+}
+
+small,
+.muted {
+  color: var(--ink-muted);
+}

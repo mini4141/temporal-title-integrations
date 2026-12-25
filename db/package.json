@@ -1,0 +1,11 @@
+{
+  "name": "@title/db",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./migrate.ts",
+  "dependencies": {
+    "@title/platform": "workspace:*",
+    "pg": "^8.23.1"
+  }
+}

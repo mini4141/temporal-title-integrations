@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "records",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["deeds", "liens"],
+  "properties": {
+    "deeds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["instrument", "grantor", "grantee", "recordedOn"],
+        "properties": {
+          "instrument": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{6}$" },
+          "grantor": { "type": "string", "minLength": 1 },
+          "grantee": { "type": "string", "minLength": 1 },
+          "recordedOn": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "liens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["holder", "amountCents"],
+        "properties": {
+          "holder": { "type": "string", "minLength": 1 },
+          "amountCents": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

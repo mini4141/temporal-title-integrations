@@ -1,0 +1,155 @@
+name: tti
+
+x-app: &app
+  image: tti/app:local
+  build: { context: ., target: app }
+  labels: { project: temporal-title-integrations }
+
+x-otel: &otel
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+
+x-healthcheck: &http
+  test: ["CMD", "node", "-e", "fetch('http://localhost:8080/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+  interval: 3s
+  timeout: 3s
+  retries: 40
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: title, POSTGRES_DB: title, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U title -h 127.0.0.1"], interval: 2s, retries: 30 }
+
+  legacy-mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: legacy
+      MYSQL_USER: legacy
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -ulegacy -p$$MYSQL_PASSWORD -e 'SELECT 1' legacy"]
+      interval: 3s
+      retries: 40
+
+  temporal:
+    image: temporalio/temporal:1.11.0
+    command: ["server", "start-dev", "--ip", "0.0.0.0", "--db-filename", "/data/temporal.db", "--log-level", "warn"]
+    user: root
+    volumes: [temporaldata:/data]
+    ports: ["127.0.0.1:8233:8233"]
+    healthcheck: { test: ["CMD", "temporal", "operator", "cluster", "health"], interval: 3s, retries: 40 }
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KC_HOSTNAME: http://localhost:8089
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HEALTH_ENABLED: "true"
+      DEMO_PASSWORD: ${DEMO_PASSWORD}
+      SVC_SECRET: ${SVC_SECRET}
+    volumes: ["./keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro"]
+    ports: ["127.0.0.1:8089:8080"]
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3"]
+      interval: 4s
+      retries: 60
+
+  jaeger:
+    image: jaegertracing/jaeger:2.13.0
+    ports: ["127.0.0.1:16686:16686"]
+
+  mail:
+    image: axllent/mailpit:v1.28
+    environment: { MP_WEBHOOK_URL: "http://sink:8080/mail", MP_WEBHOOK_LIMIT: "0" }
+    ports: ["127.0.0.1:8025:8025"]
+
+  tax: &stub
+    <<: *app
+    command: ["node", "stubs/main.ts"]
+    environment: { STUB: tax }
+    healthcheck: *http
+  records:
+    <<: *stub
+    environment: { STUB: records }
+  court:
+    <<: *stub
+    environment: { STUB: court }
+  sink:
+    <<: *stub
+    environment: { STUB: sink }
+    ports: ["127.0.0.1:8090:8080"]
+
+  db-migrate:
+    <<: *app
+    command: ["node", "db/migrate.ts"]
+    environment:
+      OTEL_SERVICE_NAME: db-migrate
+      ADMIN_DATABASE_URL: postgres://title:${POSTGRES_PASSWORD}@postgres:5432/title
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    depends_on: { postgres: { condition: service_healthy } }
+
+  legacy-migrate:
+    profiles: [tools]
+    <<: *app
+    command: ["node", "tools/migrate/main.ts"]
+    environment:
+      OTEL_SERVICE_NAME: legacy-migrate
+      DATABASE_URL: postgres://title_app:${APP_DB_PASSWORD}@postgres:5432/title
+      LEGACY_URL: mysql://legacy:${MYSQL_PASSWORD}@legacy-mysql:3306/legacy
+    depends_on:
+      db-migrate: { condition: service_completed_successfully }
+      legacy-mysql: { condition: service_healthy }
+
+  api:
+    <<: *app
+    command: ["node", "--import", "./packages/platform/src/telemetry.ts", "apps/api/src/main.ts"]
+    environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: api
+      DATABASE_URL: postgres://title_app:${APP_DB_PASSWORD}@postgres:5432/title
+      TEMPORAL_ADDRESS: temporal:7233
+      OIDC_ISSUER: http://localhost:8089/realms/title
+      OIDC_JWKS_URL: http://keycloak:8080/realms/title/protocol/openid-connect/certs
+      OIDC_AUDIENCE: title-api
+      OIDC_PORTAL_CLIENT_ID: portal
+      OIDC_SCOPE: openid profile
+    healthcheck: *http
+    depends_on:
+      db-migrate: { condition: service_completed_successfully }
+      temporal: { condition: service_healthy }
+      keycloak: { condition: service_healthy }
+
+  worker:
+    <<: *app
+    command: ["node", "--import", "./packages/platform/src/telemetry.ts", "apps/worker/src/main.ts"]
+    environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: worker
+      DATABASE_URL: postgres://title_app:${APP_DB_PASSWORD}@postgres:5432/title
+      TEMPORAL_ADDRESS: temporal:7233
+      TAX_URL: http://tax:8080
+      RECORDS_URL: http://records:8080
+      COURT_URL: http://court:8080
+      SMTP_URL: smtp://mail:1025
+      WEBHOOK_URL: http://sink:8080/hook
+    healthcheck: *http
+    depends_on:
+      db-migrate: { condition: service_completed_successfully }
+      temporal: { condition: service_healthy }
+
+  portal:
+    image: tti/portal:local
+    build: { context: ., target: portal }
+    labels: { project: temporal-title-integrations }
+    environment: { API_UPSTREAM: "http://api:8080", API_HOST: api, IDP_ORIGIN: "http://localhost:8089" }
+    ports: ["127.0.0.1:8088:8080"]
+    depends_on: { api: { condition: service_healthy } }
+
+volumes:
+  pgdata:
+  temporaldata:

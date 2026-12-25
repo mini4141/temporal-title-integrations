@@ -1,0 +1,41 @@
+// Two brand tokens come from the tenant; every other brand shade is mixed from them.
+:root {
+  --brand-primary: #33414e;
+  --brand-accent: #6b7785;
+  --brand-primary-soft: color-mix(in srgb, var(--brand-primary) 9%, white);
+  --brand-primary-line: color-mix(in srgb, var(--brand-primary) 22%, white);
+  --brand-accent-strong: color-mix(in srgb, var(--brand-accent) 78%, black);
+
+  --ink: #1c2328;
+  --ink-muted: #5a666f;
+  --line: #d9dfe3;
+  --surface: #fff;
+  --canvas: #f4f6f7;
+
+  --ok: #1d7a4c;
+  --busy: #1f5fa8;
+  --warn: #a35a00;
+  --bad: #b3261e;
+}
+
+$space: (
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 0.75rem,
+  4: 1rem,
+  5: 1.5rem,
+  6: 2rem,
+);
+$states: (
+  new: var(--ink-muted),
+  gathering: var(--busy),
+  review: var(--warn),
+  released: var(--ok),
+  late: var(--bad),
+  running: var(--busy),
+  retrying: var(--warn),
+  done: var(--ok),
+  rejected: var(--bad),
+);
+$phone: 720px;
+$radius: 6px;

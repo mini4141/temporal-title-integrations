@@ -1,0 +1,112 @@
+@use "tokens" as t;
+@use "mixins" as m;
+
+.filters {
+  display: flex;
+  gap: m.space(3);
+  margin-bottom: m.space(3);
+
+  .field:first-child {
+    flex: 0 1 22rem;
+  }
+}
+
+.grid-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: t.$radius;
+  background: var(--surface);
+
+  @include m.phone {
+    border: 0;
+    background: none;
+  }
+}
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: m.space(2) m.space(3);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    color: var(--ink-muted);
+    background: var(--brand-primary-soft);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  th button {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    @include m.focus-ring;
+  }
+  th[aria-sort="ascending"] button::after {
+    content: " ↑";
+  }
+  th[aria-sort="descending"] button::after {
+    content: " ↓";
+  }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // On a phone every row becomes a card and the headings move into the cells.
+  @include m.phone {
+    thead {
+      display: none;
+    }
+    tr {
+      display: block;
+      margin-bottom: m.space(3);
+      padding: m.space(2) 0;
+      border: 1px solid var(--line);
+      border-radius: t.$radius;
+      background: var(--surface);
+    }
+    td,
+    .num {
+      display: grid;
+      grid-template-columns: 6rem 1fr;
+      padding: m.space(1) m.space(3);
+      border: 0;
+      text-align: left;
+    }
+    td[data-label]::before {
+      content: attr(data-label);
+      color: var(--ink-muted);
+      font-size: 0.8125rem;
+    }
+    td[data-label="Providers"],
+    td[data-label="State"] {
+      display: block;
+
+      &::before {
+        display: inline-block;
+        width: 6rem;
+      }
+    }
+  }
+}
+
+@each $name, $colour in t.$states {
+  .state--#{$name},
+  .provider--#{$name} {
+    @include m.chip($colour);
+  }
+}
+.provider {
+  margin-right: m.space(1);
+}

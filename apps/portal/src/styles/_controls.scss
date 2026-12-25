@@ -1,0 +1,107 @@
+@use "tokens" as t;
+@use "mixins" as m;
+
+.button {
+  padding: m.space(2) m.space(4);
+  border: 1px solid transparent;
+  border-radius: t.$radius;
+  color: #fff;
+  background: var(--brand-primary);
+  font: inherit;
+  cursor: pointer;
+  @include m.focus-ring;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  &--accent {
+    background: var(--brand-accent-strong);
+  }
+  &--quiet {
+    border-color: var(--line);
+    color: var(--brand-primary);
+    background: transparent;
+  }
+  &--quiet-inverse {
+    border-color: rgb(255 255 255 / 45%);
+    background: transparent;
+  }
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: m.space(1);
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 2.25rem;
+    padding: m.space(1) m.space(2);
+    border: 1px solid var(--line);
+    border-radius: t.$radius;
+    color: var(--ink);
+    background: var(--surface);
+    font: inherit;
+    font-size: 0.9375rem;
+    @include m.focus-ring;
+
+    &.ng-invalid.ng-touched,
+    &.ng-invalid.ng-dirty {
+      border-color: var(--bad);
+    }
+    &:disabled {
+      background: var(--canvas);
+    }
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: m.space(3);
+
+  .field {
+    align-self: start;
+  }
+  .field--wide {
+    grid-column: span 2;
+  }
+  .field--full {
+    grid-column: 1 / -1;
+  }
+
+  @include m.phone {
+    grid-template-columns: minmax(0, 1fr);
+
+    .field--wide {
+      grid-column: auto;
+    }
+  }
+}
+
+.error {
+  margin: 0;
+  color: var(--bad);
+  font-size: 0.8125rem;
+
+  &--box {
+    margin-bottom: m.space(4);
+    padding: m.space(3);
+    border: 1px solid currentcolor;
+    border-radius: t.$radius;
+    background: var(--surface);
+
+    small {
+      display: block;
+    }
+  }
+}

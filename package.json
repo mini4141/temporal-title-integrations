@@ -1,0 +1,24 @@
+{
+  "name": "temporal-title-integrations",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "biome ci .",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.0",
+    "@temporalio/testing": "1.28.0",
+    "@testcontainers/postgresql": "^12.2.3",
+    "@types/node": "latest",
+    "@types/nodemailer": "latest",
+    "@types/pg": "latest",
+    "testcontainers": "^12.2.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

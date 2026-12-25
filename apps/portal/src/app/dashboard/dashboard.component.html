@@ -1,0 +1,87 @@
+<section class="page">
+  <div class="page__head">
+    <h1>Orders</h1>
+    <span class="live" [class.live--on]="live.connected()" data-testid="live">
+      {{ live.connected() ? 'Live' : 'Reconnecting' }}
+    </span>
+    <button type="button" class="button" (click)="creating.set(!creating())">New order</button>
+  </div>
+
+  @if (message()) {
+    <p class="notice" role="status">{{ message() }}</p>
+  }
+
+  @if (creating()) {
+    <form class="panel form-grid" [formGroup]="create" (ngSubmit)="submit()">
+      <label class="field">Order number<input formControlName="number" /></label>
+      <label class="field">Parcel<input formControlName="parcel" /></label>
+      <label class="field field--wide">Address<input formControlName="address" /></label>
+      <label class="field">County<input formControlName="county" /></label>
+      <button type="submit" class="button button--accent">Start order</button>
+      @if (create.touched && create.invalid) {
+        <p class="error field--full">Fill in every field. Order numbers use letters, digits and dashes.</p>
+      }
+    </form>
+  }
+
+  <dl class="counts">
+    @for (item of counts(); track item.label) {
+      <div><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
+    }
+  </dl>
+
+  <form class="filters" [formGroup]="filter">
+    <label class="field">Search<input type="search" formControlName="q" placeholder="Number, parcel, address" /></label>
+    <label class="field">State
+      <select formControlName="state">
+        <option value="">All</option>
+        <option value="gathering">Gathering</option>
+        <option value="review">Review</option>
+        <option value="released">Released</option>
+      </select>
+    </label>
+  </form>
+
+  <div class="grid-wrap">
+    <table class="grid">
+      <thead>
+        <tr>
+          @for (column of columns; track column.key) {
+            <th [attr.aria-sort]="ariaSort(column.key)">
+              <button type="button" (click)="sortBy(column.key)">{{ column.label }}</button>
+            </th>
+          }
+          <th>Providers</th>
+          <th class="num">Version</th>
+          <th [attr.aria-sort]="ariaSort('updatedAt')">
+            <button type="button" (click)="sortBy('updatedAt')">Updated</button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of rows(); track order.id) {
+          <tr [attr.data-order]="order.number">
+            <td data-label="Order"><a [routerLink]="['/orders', order.id]">{{ order.number }}</a></td>
+            <td data-label="Property">{{ order.address }} <small>{{ order.parcel }}</small></td>
+            <td data-label="County">{{ order.county }}</td>
+            <td data-label="State">
+              <span class="state state--{{ order.state }}">{{ order.state }}</span>
+              @if (order.escalatedAt && order.state === 'review') { <span class="state state--late">overdue</span> }
+            </td>
+            <td data-label="Providers">
+              @for (p of order.providers; track p.provider) {
+                <span class="provider provider--{{ p.state }}" [title]="p.error ?? p.state">
+                  {{ p.provider }}@if (p.attempts > 1) { ×{{ p.attempts }} }
+                </span>
+              } @empty { <small>{{ order.source === 'legacy' ? 'migrated' : '' }}</small> }
+            </td>
+            <td data-label="Version" class="num">{{ order.version ?? '–' }}</td>
+            <td data-label="Updated">{{ order.updatedAt | date: 'MMM d, HH:mm:ss' }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7">No orders match.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

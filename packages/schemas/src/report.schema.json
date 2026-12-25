@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["property", "taxes", "deeds", "liens", "judgments", "missing", "notes"],
+  "properties": {
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parcel", "address", "county"],
+      "properties": {
+        "parcel": { "type": "string", "minLength": 1 },
+        "address": { "type": "string", "minLength": 1 },
+        "county": { "type": "string", "minLength": 1 }
+      }
+    },
+    "taxes": { "anyOf": [{ "type": "null" }, { "$ref": "tax" }] },
+    "deeds": { "$ref": "records#/properties/deeds" },
+    "liens": { "$ref": "records#/properties/liens" },
+    "judgments": { "$ref": "court#/properties/judgments" },
+    "missing": { "type": "array", "items": { "type": "string", "enum": ["tax", "records", "court"] } },
+    "notes": { "type": "string", "maxLength": 2000 }
+  }
+}

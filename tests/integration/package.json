@@ -1,0 +1,16 @@
+{
+  "name": "@title/integration-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@title/api": "workspace:*",
+    "@title/db": "workspace:*",
+    "@title/platform": "workspace:*",
+    "@title/worker": "workspace:*",
+    "@temporalio/client": "1.28.0",
+    "@testcontainers/postgresql": "^12.2.3",
+    "fastify": "^5.12.10",
+    "jose": "^6.3.1"
+  }
+}
